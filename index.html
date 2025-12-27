@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animesh Trader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ========== COLOR CONTROL ========== */
+:root{
+  --neon:#22d3ee; /* change color here */
+}
+
+/* ========== RESET ========== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+  user-select:none;
+}
+
+/* ========== BODY ========== */
+body{
+  min-height:100vh;
+  background:#020617;
+  color:#e5e7eb;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* ========== ANIMATED GRID ========== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(rgba(34,211,238,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,211,238,.08) 1px, transparent 1px);
+  background-size:40px 40px;
+  animation:gridMove 20s linear infinite;
+  pointer-events:none;
+}
+@keyframes gridMove{
+  from{background-position:0 0;}
+  to{background-position:40px 40px;}
+}
+
+/* ========== TICKER ========== */
+.ticker{
+  width:100%;
+  border-bottom:1px solid var(--neon);
+  overflow:hidden;
+  white-space:nowrap;
+  padding:8px 0;
+}
+.ticker span{
+  display:inline-block;
+  padding-left:100%;
+  animation:scroll 18s linear infinite;
+  color:var(--neon);
+  font-size:14px;
+}
+@keyframes scroll{
+  from{transform:translateX(0);}
+  to{transform:translateX(-100%);}
+}
+
+/* ========== CONTENT ========== */
+.container{
+  margin-top:70px;
+  text-align:center;
+  z-index:2;
+}
+.profile{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  border:3px solid var(--neon);
+  box-shadow:0 0 30px var(--neon);
+  object-fit:cover;
+}
+h1{
+  margin-top:20px;
+  color:var(--neon);
+  letter-spacing:2px;
+}
+.tagline{
+  color:#9ca3af;
+  font-size:14px;
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  margin:25px 0;
+  padding:14px 38px;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--neon),#06b6d4);
+  color:#020617;
+  text-decoration:none;
+  font-weight:600;
+  box-shadow:0 0 25px var(--neon);
+  transition:.25s;
+}
+.btn:hover{transform:scale(1.08);}
+
+/* TIMER */
+.timer-box{
+  border:1px solid var(--neon);
+  padding:18px 32px;
+  border-radius:14px;
+  box-shadow:0 0 25px var(--neon);
+}
+#countdown{
+  font-size:38px;
+  color:var(--neon);
+  font-weight:700;
+}
+
+/* FOOTER */
+footer{
+  margin-top:25px;
+  font-size:12px;
+  color:#6b7280;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+<span>
+100% WORKING MODE JOIN TELEGRAM
+</span>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+<img class="profile" src="6233046987855039648.jpg">
+
+<h1>Animesh Predictor</h1>
+<div class="tagline">Premium Hack Predictions • Trusted • Accurate</div>
+
+<a class="btn" onclick="track()" href="https://t.me/+ggWiWQ9SMRJhNTA1">Join Telegram Now</a>
+
+<div class="timer-box">
+  <p>Auto Redirect In</p>
+  <div id="countdown">10</div>
+  <p>SECONDS</p>
+</div>
+
+<a class="btn" onclick="track()" href="https://t.me/+ggWiWQ9SMRJhNTA1">Join Telegram Now</a>
+
+<p style="max-width:420px;font-size:11px;color:#9ca3af;">
+Disclaimer: This page is for informational purposes only.
+No guarantee of profits. Use at your own risk.
+</p>
+
+<footer>© 2025 Animesh Predictor — All Rights Reserved</footer>
+</div>
+
+<!-- SCRIPT -->
+<script>
+/* SECURITY (basic) */
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{
+  if(e.key==="F12"||(e.ctrlKey&&e.shiftKey&&["I","J","C"].includes(e.key))||(e.ctrlKey&&e.key==="U")){
+    e.preventDefault();
+  }
+});
+
+/* CLICK COUNTER */
+let clicks=localStorage.getItem("tgClicks")||0;
+function track(){
+  clicks++;
+  localStorage.setItem("tgClicks",clicks);
+}
+
+/* REDIRECT */
+let time=10;
+const telegram="https://t.me/+ggWiWQ9SMRJhNTA1";
+const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+if(isMobile){window.location.href=telegram;}
+
+const timer=setInterval(()=>{
+  time--;
+  document.getElementById("countdown").innerText=time;
+  if(time<=0){
+    clearInterval(timer);
+    window.location.href=telegram;
+  }
+},1000);
+</script>
+
+</body>
+</html>
+
